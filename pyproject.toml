@@ -43,3 +43,10 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 extend-exclude = [".cache", "notebooks"]  # local venvs; generated notebook
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "BLE", "ISC", "PLR0124", "RUF059"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rag_eval"]
