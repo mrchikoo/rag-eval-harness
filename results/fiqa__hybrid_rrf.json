@@ -1,0 +1,93 @@
+{
+  "pipeline": "hybrid_rrf",
+  "dataset": "fiqa",
+  "split": "test",
+  "n_docs": 57638,
+  "n_queries": 648,
+  "metrics": {
+    "recall@1": 0.17567,
+    "recall@5": 0.35731,
+    "recall@10": 0.43934,
+    "recall@100": 0.6931,
+    "precision@1": 0.34414,
+    "precision@5": 0.16296,
+    "precision@10": 0.1034,
+    "precision@100": 0.0173,
+    "ndcg@1": 0.34414,
+    "ndcg@5": 0.33807,
+    "ndcg@10": 0.36513,
+    "ndcg@100": 0.43369,
+    "mrr@1": 0.34414,
+    "mrr@5": 0.42698,
+    "mrr@10": 0.4371,
+    "mrr@100": 0.44662
+  },
+  "latency": {
+    "p50_ms": 9.539,
+    "p95_ms": 10.82,
+    "mean_ms": 9.675,
+    "n": 100
+  },
+  "timing_s": {
+    "index": 2.58,
+    "batch_search": 1.008
+  },
+  "config": {
+    "pipeline": {
+      "name": "hybrid_rrf",
+      "retriever": {
+        "type": "hybrid",
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "candidates": 100,
+        "retrievers": [
+          {
+            "type": "bm25",
+            "k1": 1.5,
+            "b": 0.75,
+            "method": "lucene",
+            "stemmer": "english",
+            "stopwords": "en"
+          },
+          {
+            "type": "dense_faiss",
+            "model": "BAAI/bge-small-en-v1.5",
+            "query_prefix": "Represent this sentence for searching relevant passages: ",
+            "batch_size": 64,
+            "max_seq_length": 512,
+            "normalize": true
+          }
+        ]
+      }
+    },
+    "eval": {
+      "dataset": "fiqa",
+      "split": "test",
+      "data_dir": "data",
+      "k_values": [
+        1,
+        5,
+        10,
+        100
+      ],
+      "retrieve_k": 100
+    }
+  },
+  "config_hash": "7be6ee783696",
+  "git_sha": "unknown",
+  "versions": {
+    "bm25s": "0.3.17",
+    "faiss-cpu": "1.16.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.14.1"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 27.0.0",
+    "python": "3.10.0"
+  },
+  "timestamp": "2026-12-01T11:41:45+00:00"
+}

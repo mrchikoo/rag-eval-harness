@@ -1,0 +1,100 @@
+{
+  "pipeline": "hybrid_rerank_minilm",
+  "dataset": "scifact",
+  "split": "test",
+  "n_docs": 5183,
+  "n_queries": 300,
+  "metrics": {
+    "recall@1": 0.55361,
+    "recall@5": 0.74489,
+    "recall@10": 0.80556,
+    "recall@100": 0.965,
+    "precision@1": 0.58,
+    "precision@5": 0.16467,
+    "precision@10": 0.09067,
+    "precision@100": 0.01093,
+    "ndcg@1": 0.58,
+    "ndcg@5": 0.66687,
+    "ndcg@10": 0.68753,
+    "ndcg@100": 0.72317,
+    "mrr@1": 0.58,
+    "mrr@5": 0.65256,
+    "mrr@10": 0.65915,
+    "mrr@100": 0.66584
+  },
+  "latency": {
+    "p50_ms": 898.488,
+    "p95_ms": 1508.093,
+    "mean_ms": 990.141,
+    "n": 100
+  },
+  "timing_s": {
+    "index": 0.47,
+    "batch_search": 255.078
+  },
+  "config": {
+    "pipeline": {
+      "name": "hybrid_rerank_minilm",
+      "retriever": {
+        "type": "hybrid",
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "candidates": 100,
+        "retrievers": [
+          {
+            "type": "bm25",
+            "k1": 1.5,
+            "b": 0.75,
+            "method": "lucene",
+            "stemmer": "english",
+            "stopwords": "en"
+          },
+          {
+            "type": "dense_faiss",
+            "model": "BAAI/bge-small-en-v1.5",
+            "query_prefix": "Represent this sentence for searching relevant passages: ",
+            "batch_size": 64,
+            "max_seq_length": 512,
+            "normalize": true
+          }
+        ]
+      },
+      "candidates": 100,
+      "reranker": {
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "top_n": 100,
+        "batch_size": 64,
+        "max_length": 512
+      }
+    },
+    "eval": {
+      "dataset": "scifact",
+      "split": "test",
+      "data_dir": "data",
+      "k_values": [
+        1,
+        5,
+        10,
+        100
+      ],
+      "retrieve_k": 100
+    }
+  },
+  "config_hash": "202205305f4a",
+  "git_sha": "unknown",
+  "versions": {
+    "bm25s": "0.3.17",
+    "faiss-cpu": "1.16.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.14.1"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 27.0.0",
+    "python": "3.10.0"
+  },
+  "timestamp": "2026-12-01T11:04:51+00:00"
+}

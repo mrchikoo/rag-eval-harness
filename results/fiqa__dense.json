@@ -1,0 +1,77 @@
+{
+  "pipeline": "dense",
+  "dataset": "fiqa",
+  "split": "test",
+  "n_docs": 57638,
+  "n_queries": 648,
+  "metrics": {
+    "recall@1": 0.205,
+    "recall@5": 0.38056,
+    "recall@10": 0.46388,
+    "recall@100": 0.69629,
+    "precision@1": 0.40123,
+    "precision@5": 0.17778,
+    "precision@10": 0.1108,
+    "precision@100": 0.01753,
+    "ndcg@1": 0.40123,
+    "ndcg@5": 0.37738,
+    "ndcg@10": 0.40347,
+    "ndcg@100": 0.46577,
+    "mrr@1": 0.40123,
+    "mrr@5": 0.47631,
+    "mrr@10": 0.48786,
+    "mrr@100": 0.49504
+  },
+  "latency": {
+    "p50_ms": 8.887,
+    "p95_ms": 9.498,
+    "mean_ms": 8.976,
+    "n": 100
+  },
+  "timing_s": {
+    "index": 0.08,
+    "batch_search": 0.878
+  },
+  "config": {
+    "pipeline": {
+      "name": "dense",
+      "retriever": {
+        "type": "dense_faiss",
+        "model": "BAAI/bge-small-en-v1.5",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "batch_size": 64,
+        "max_seq_length": 512,
+        "normalize": true
+      }
+    },
+    "eval": {
+      "dataset": "fiqa",
+      "split": "test",
+      "data_dir": "data",
+      "k_values": [
+        1,
+        5,
+        10,
+        100
+      ],
+      "retrieve_k": 100
+    }
+  },
+  "config_hash": "4a3871b55613",
+  "git_sha": "unknown",
+  "versions": {
+    "bm25s": "0.3.17",
+    "faiss-cpu": "1.16.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.14.1"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 27.0.0",
+    "python": "3.10.0"
+  },
+  "timestamp": "2026-12-01T11:41:37+00:00"
+}

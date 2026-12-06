@@ -1,0 +1,132 @@
+{
+  "pipeline": "bm25",
+  "dataset": "hotpotqa",
+  "n_questions": 500,
+  "answers": {
+    "em": {
+      "mean": 0.324,
+      "ci95": [
+        0.284,
+        0.364
+      ]
+    },
+    "f1": {
+      "mean": 0.4123,
+      "ci95": [
+        0.3722,
+        0.4513
+      ]
+    },
+    "abstention_rate": 0.134,
+    "parse_failure_rate": 0.0,
+    "citation_precision": {
+      "mean": 0.8316,
+      "ci95": [
+        0.8,
+        0.8627
+      ]
+    },
+    "citation_rate": 0.828
+  },
+  "context": {
+    "context_precision@5": {
+      "mean": 0.2972,
+      "ci95": [
+        0.288,
+        0.3072
+      ]
+    },
+    "context_recall@5": {
+      "mean": 0.743,
+      "ci95": [
+        0.72,
+        0.768
+      ]
+    },
+    "all_gold_in_context@5": {
+      "mean": 0.518,
+      "ci95": [
+        0.478,
+        0.562
+      ]
+    },
+    "ndcg@10": 0.776,
+    "mrr@10": 0.8814
+  },
+  "judged": {
+    "n_judged": 50,
+    "judge_model": "mistral:latest",
+    "ragas_faithfulness": {
+      "mean": 0.4367,
+      "ci95": [
+        0.3067,
+        0.5733
+      ]
+    },
+    "ragas_hallucination_rate": {
+      "mean": 0.56,
+      "ci95": [
+        0.42,
+        0.7
+      ]
+    },
+    "phoenix_hallucination_rate": {
+      "mean": 0.52,
+      "ci95": [
+        0.38,
+        0.66
+      ]
+    },
+    "judge_agreement": 0.64,
+    "judge_kappa": 0.2765,
+    "ragas_errors": 0,
+    "phoenix_errors": 0
+  },
+  "latency_ms": {
+    "retrieval_p50": 1.6,
+    "retrieval_p95": 3.1,
+    "generation_p50": 2812.5,
+    "generation_p95": 3820.8,
+    "e2e_p50": 2814.5,
+    "e2e_p95": 3823.3
+  },
+  "tokens_per_query": {
+    "prompt": 697.3,
+    "completion": 22.3
+  },
+  "config": {
+    "pipeline": {
+      "name": "bm25",
+      "retriever": {
+        "type": "bm25",
+        "k1": 1.5,
+        "b": 0.75,
+        "method": "lucene",
+        "stemmer": "english",
+        "stopwords": "en"
+      }
+    },
+    "eval": {
+      "dataset": "hotpotqa",
+      "ids_file": "configs/eval/hotpotqa_500.ids",
+      "n_questions": 500,
+      "seed": 42,
+      "data_dir": "data",
+      "retrieve_k": 10,
+      "context_k": 5,
+      "judge_subset": 60,
+      "calibration_n": 40,
+      "generator": {
+        "model": "llama3.2:3b",
+        "temperature": 0.0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "max_tokens": 128
+      },
+      "judge": {
+        "model": "mistral:latest",
+        "ragas_threshold": 0.5
+      }
+    }
+  }
+}

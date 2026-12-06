@@ -1,0 +1,8 @@
+name: bm25
+retriever:
+  type: bm25
+  k1: 1.5
+  b: 0.75
+  method: lucene        # bm25s scoring variant
+  stemmer: english
+  stopwords: en

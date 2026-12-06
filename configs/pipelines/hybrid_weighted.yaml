@@ -1,0 +1,20 @@
+name: hybrid_weighted
+retriever:
+  type: hybrid
+  fusion: weighted
+  weights: [0.3, 0.7]   # bm25, dense — min-max normalised per query
+  rrf_k: 60
+  candidates: 100       # top-100 from each retriever enter fusion
+  retrievers:
+    - type: bm25
+      k1: 1.5
+      b: 0.75
+      method: lucene
+      stemmer: english
+      stopwords: en
+    - type: dense_faiss
+      model: BAAI/bge-small-en-v1.5
+      query_prefix: "Represent this sentence for searching relevant passages: "
+      batch_size: 64
+      max_seq_length: 512
+      normalize: true

@@ -1,0 +1,77 @@
+{
+  "pipeline": "bm25",
+  "dataset": "fiqa",
+  "split": "test",
+  "n_docs": 57638,
+  "n_queries": 648,
+  "metrics": {
+    "recall@1": 0.11426,
+    "recall@5": 0.24542,
+    "recall@10": 0.31779,
+    "recall@100": 0.55933,
+    "precision@1": 0.22994,
+    "precision@5": 0.10741,
+    "precision@10": 0.06991,
+    "precision@100": 0.01326,
+    "ndcg@1": 0.22994,
+    "ndcg@5": 0.2274,
+    "ndcg@10": 0.25139,
+    "ndcg@100": 0.31436,
+    "mrr@1": 0.22994,
+    "mrr@5": 0.29758,
+    "mrr@10": 0.3075,
+    "mrr@100": 0.31843
+  },
+  "latency": {
+    "p50_ms": 0.517,
+    "p95_ms": 0.709,
+    "mean_ms": 0.508,
+    "n": 100
+  },
+  "timing_s": {
+    "index": 2.48,
+    "batch_search": 0.293
+  },
+  "config": {
+    "pipeline": {
+      "name": "bm25",
+      "retriever": {
+        "type": "bm25",
+        "k1": 1.5,
+        "b": 0.75,
+        "method": "lucene",
+        "stemmer": "english",
+        "stopwords": "en"
+      }
+    },
+    "eval": {
+      "dataset": "fiqa",
+      "split": "test",
+      "data_dir": "data",
+      "k_values": [
+        1,
+        5,
+        10,
+        100
+      ],
+      "retrieve_k": 100
+    }
+  },
+  "config_hash": "c844d63ddbc5",
+  "git_sha": "unknown",
+  "versions": {
+    "bm25s": "0.3.17",
+    "faiss-cpu": "1.16.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.14.1"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 27.0.0",
+    "python": "3.10.0"
+  },
+  "timestamp": "2026-12-01T11:41:30+00:00"
+}

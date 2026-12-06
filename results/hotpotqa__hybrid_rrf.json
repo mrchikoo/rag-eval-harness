@@ -1,0 +1,148 @@
+{
+  "pipeline": "hybrid_rrf",
+  "dataset": "hotpotqa",
+  "n_questions": 500,
+  "answers": {
+    "em": {
+      "mean": 0.376,
+      "ci95": [
+        0.336,
+        0.418
+      ]
+    },
+    "f1": {
+      "mean": 0.4859,
+      "ci95": [
+        0.4479,
+        0.5252
+      ]
+    },
+    "abstention_rate": 0.064,
+    "parse_failure_rate": 0.0,
+    "citation_precision": {
+      "mean": 0.8765,
+      "ci95": [
+        0.8477,
+        0.9022
+      ]
+    },
+    "citation_rate": 0.894
+  },
+  "context": {
+    "context_precision@5": {
+      "mean": 0.346,
+      "ci95": [
+        0.3376,
+        0.3544
+      ]
+    },
+    "context_recall@5": {
+      "mean": 0.865,
+      "ci95": [
+        0.844,
+        0.886
+      ]
+    },
+    "all_gold_in_context@5": {
+      "mean": 0.744,
+      "ci95": [
+        0.704,
+        0.782
+      ]
+    },
+    "ndcg@10": 0.8599,
+    "mrr@10": 0.9331
+  },
+  "judged": {
+    "n_judged": 55,
+    "judge_model": "mistral:latest",
+    "ragas_faithfulness": {
+      "mean": 0.4152,
+      "ci95": [
+        0.2879,
+        0.5455
+      ]
+    },
+    "ragas_hallucination_rate": {
+      "mean": 0.5818,
+      "ci95": [
+        0.4545,
+        0.7091
+      ]
+    },
+    "phoenix_hallucination_rate": {
+      "mean": 0.4727,
+      "ci95": [
+        0.3455,
+        0.6
+      ]
+    },
+    "judge_agreement": 0.6,
+    "judge_kappa": 0.2071,
+    "ragas_errors": 0,
+    "phoenix_errors": 0
+  },
+  "latency_ms": {
+    "retrieval_p50": 51.3,
+    "retrieval_p95": 85.6,
+    "generation_p50": 2782.9,
+    "generation_p95": 3895.6,
+    "e2e_p50": 2832.6,
+    "e2e_p95": 3962.0
+  },
+  "tokens_per_query": {
+    "prompt": 723.3,
+    "completion": 22.6
+  },
+  "config": {
+    "pipeline": {
+      "name": "hybrid_rrf",
+      "retriever": {
+        "type": "hybrid",
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "candidates": 100,
+        "retrievers": [
+          {
+            "type": "bm25",
+            "k1": 1.5,
+            "b": 0.75,
+            "method": "lucene",
+            "stemmer": "english",
+            "stopwords": "en"
+          },
+          {
+            "type": "dense_faiss",
+            "model": "BAAI/bge-small-en-v1.5",
+            "query_prefix": "Represent this sentence for searching relevant passages: ",
+            "batch_size": 64,
+            "max_seq_length": 512,
+            "normalize": true
+          }
+        ]
+      }
+    },
+    "eval": {
+      "dataset": "hotpotqa",
+      "ids_file": "configs/eval/hotpotqa_500.ids",
+      "n_questions": 500,
+      "seed": 42,
+      "data_dir": "data",
+      "retrieve_k": 10,
+      "context_k": 5,
+      "judge_subset": 60,
+      "calibration_n": 40,
+      "generator": {
+        "model": "llama3.2:3b",
+        "temperature": 0.0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "max_tokens": 128
+      },
+      "judge": {
+        "model": "mistral:latest",
+        "ragas_threshold": 0.5
+      }
+    }
+  }
+}

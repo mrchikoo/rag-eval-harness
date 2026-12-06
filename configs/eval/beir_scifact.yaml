@@ -1,0 +1,5 @@
+dataset: scifact
+split: test
+data_dir: data
+k_values: [1, 5, 10, 100]
+retrieve_k: 100

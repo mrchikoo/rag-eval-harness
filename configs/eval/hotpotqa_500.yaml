@@ -1,0 +1,18 @@
+dataset: hotpotqa
+ids_file: configs/eval/hotpotqa_500.ids   # fixed random sample (seed 42) — committed
+n_questions: 500
+seed: 42
+data_dir: data
+retrieve_k: 10
+context_k: 5              # passages shown to the generator
+judge_subset: 60          # LLM judges (~40 s/answer locally) run on the first 60 sampled questions (a random subset)
+calibration_n: 40         # judge-calibration items, drawn from the sample's tail (disjoint)
+generator:
+  model: llama3.2:3b
+  temperature: 0.0
+  seed: 42
+  num_ctx: 4096
+  max_tokens: 128
+judge:
+  model: mistral:latest   # different model family from the generator, to avoid self-grading
+  ragas_threshold: 0.5

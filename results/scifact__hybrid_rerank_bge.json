@@ -1,0 +1,100 @@
+{
+  "pipeline": "hybrid_rerank_bge",
+  "dataset": "scifact",
+  "split": "test",
+  "n_docs": 5183,
+  "n_queries": 300,
+  "metrics": {
+    "recall@1": 0.57194,
+    "recall@5": 0.75289,
+    "recall@10": 0.84378,
+    "recall@100": 0.965,
+    "precision@1": 0.59667,
+    "precision@5": 0.16333,
+    "precision@10": 0.09433,
+    "precision@100": 0.01093,
+    "ndcg@1": 0.59667,
+    "ndcg@5": 0.68154,
+    "ndcg@10": 0.71452,
+    "ndcg@100": 0.74165,
+    "mrr@1": 0.59667,
+    "mrr@5": 0.66772,
+    "mrr@10": 0.68095,
+    "mrr@100": 0.68556
+  },
+  "latency": {
+    "p50_ms": 5236.815,
+    "p95_ms": 5738.557,
+    "mean_ms": 5267.924,
+    "n": 100
+  },
+  "timing_s": {
+    "index": 0.46,
+    "batch_search": 1630.535
+  },
+  "config": {
+    "pipeline": {
+      "name": "hybrid_rerank_bge",
+      "retriever": {
+        "type": "hybrid",
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "candidates": 100,
+        "retrievers": [
+          {
+            "type": "bm25",
+            "k1": 1.5,
+            "b": 0.75,
+            "method": "lucene",
+            "stemmer": "english",
+            "stopwords": "en"
+          },
+          {
+            "type": "dense_faiss",
+            "model": "BAAI/bge-small-en-v1.5",
+            "query_prefix": "Represent this sentence for searching relevant passages: ",
+            "batch_size": 32,
+            "max_seq_length": 512,
+            "normalize": true
+          }
+        ]
+      },
+      "candidates": 100,
+      "reranker": {
+        "model": "BAAI/bge-reranker-base",
+        "top_n": 100,
+        "batch_size": 32,
+        "max_length": 512
+      }
+    },
+    "eval": {
+      "dataset": "scifact",
+      "split": "test",
+      "data_dir": "data",
+      "k_values": [
+        1,
+        5,
+        10,
+        100
+      ],
+      "retrieve_k": 100
+    }
+  },
+  "config_hash": "63a41c80b2df",
+  "git_sha": "unknown",
+  "versions": {
+    "bm25s": "0.3.17",
+    "faiss-cpu": "1.16.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.14.1"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 27.0.0",
+    "python": "3.10.0"
+  },
+  "timestamp": "2026-12-01T11:41:26+00:00"
+}

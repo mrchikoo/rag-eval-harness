@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval"
+version = "0.1.0"
+description = "Hybrid RAG (FAISS + BM25) with a reproducible evaluation suite"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26,<3",
+    "pyyaml>=6.0",
+    "bm25s>=0.2.10",
+    "PyStemmer>=2.2",
+    "faiss-cpu>=1.8",
+    "sentence-transformers>=3.0",
+    # scipy 1.15.x wheels fail to dlopen on macOS 27 (_propack __thread_bss); 1.14.1 works.
+    "scipy>=1.13,<1.15",
+    "pyarrow>=15",
+    "huggingface_hub>=0.24",
+    # end-to-end eval: judges talk to any OpenAI-compatible endpoint (default: local Ollama)
+    "openai>=1.40",
+    "ragas>=0.4,<0.5",                 # 0.4 "collections" metric API; earlier/later APIs differ
+    "arize-phoenix-evals>=3.9,<4",
+    "opentelemetry-sdk>=1.30", "opentelemetry-exporter-otlp-proto-http>=1.30",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6"]  # pytest 9.2 INTERNALERRORs on Python 3.10.0
+analysis = ["matplotlib>=3.8", "nbclient>=0.10", "nbformat>=5.10", "ipykernel>=6.29"]
+
+[project.scripts]
+rag-eval = "rag_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".cache", "notebooks"]  # local venvs; generated notebook

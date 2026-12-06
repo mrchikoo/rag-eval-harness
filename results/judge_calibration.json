@@ -1,0 +1,30 @@
+{
+  "judge_model": "mistral:latest",
+  "n_items": 40,
+  "ragas": {
+    "n_scored": 40,
+    "n_failed": 0,
+    "accuracy": 0.675,
+    "precision_hallucinated": 0.64,
+    "recall_hallucinated": 0.8,
+    "confusion": {
+      "tp": 16,
+      "fp": 9,
+      "fn": 4,
+      "tn": 11
+    }
+  },
+  "phoenix": {
+    "n_scored": 40,
+    "n_failed": 0,
+    "accuracy": 0.8,
+    "precision_hallucinated": 0.7143,
+    "recall_hallucinated": 1.0,
+    "confusion": {
+      "tp": 20,
+      "fp": 8,
+      "fn": 0,
+      "tn": 12
+    }
+  }
+}

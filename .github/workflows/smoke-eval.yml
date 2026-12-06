@@ -1,0 +1,32 @@
+name: smoke-eval
+# Real retrieval eval on a 50-query SciFact slice. Catches silent quality regressions
+# (tokenisation, fusion, metric bugs) that unit tests can't see.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data
+            .cache/embeddings
+            ~/.cache/huggingface
+          key: smoke-${{ hashFiles('configs/**', 'src/rag_eval/data/**') }}
+      - name: Download SciFact
+        run: rag-eval download --dataset scifact
+      - name: Smoke eval + regression gate
+        run: python scripts/smoke_eval.py

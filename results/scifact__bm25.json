@@ -1,0 +1,77 @@
+{
+  "pipeline": "bm25",
+  "dataset": "scifact",
+  "split": "test",
+  "n_docs": 5183,
+  "n_queries": 300,
+  "metrics": {
+    "recall@1": 0.53417,
+    "recall@5": 0.73622,
+    "recall@10": 0.81867,
+    "recall@100": 0.91267,
+    "precision@1": 0.55,
+    "precision@5": 0.15867,
+    "precision@10": 0.09067,
+    "precision@100": 0.01037,
+    "ndcg@1": 0.55,
+    "ndcg@5": 0.65766,
+    "ndcg@10": 0.6863,
+    "ndcg@100": 0.70787,
+    "mrr@1": 0.55,
+    "mrr@5": 0.6385,
+    "mrr@10": 0.64923,
+    "mrr@100": 0.65281
+  },
+  "latency": {
+    "p50_ms": 0.191,
+    "p95_ms": 0.231,
+    "mean_ms": 0.192,
+    "n": 100
+  },
+  "timing_s": {
+    "index": 0.38,
+    "batch_search": 0.033
+  },
+  "config": {
+    "pipeline": {
+      "name": "bm25",
+      "retriever": {
+        "type": "bm25",
+        "k1": 1.5,
+        "b": 0.75,
+        "method": "lucene",
+        "stemmer": "english",
+        "stopwords": "en"
+      }
+    },
+    "eval": {
+      "dataset": "scifact",
+      "split": "test",
+      "data_dir": "data",
+      "k_values": [
+        1,
+        5,
+        10,
+        100
+      ],
+      "retrieve_k": 100
+    }
+  },
+  "config_hash": "3b3f8447a6b0",
+  "git_sha": "unknown",
+  "versions": {
+    "bm25s": "0.3.17",
+    "faiss-cpu": "1.16.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.14.1"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 27.0.0",
+    "python": "3.10.0"
+  },
+  "timestamp": "2026-12-01T10:58:29+00:00"
+}
